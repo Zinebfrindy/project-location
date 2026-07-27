@@ -1,58 +1,83 @@
-# Application de gestion de location de voitures
+# Gestion de Stages (Python + Tkinter)
 
-Ce dépôt contient une application web en Python pour la gestion d'une agence de location de voitures.
+Application de bureau en Python (Tkinter) pour gérer les stages : encadrants, entreprises, étudiants et stages.
 
-## Description
+Résumé
 
-L'application permet :
-- la gestion des véhicules (ajout, modification, suppression, consultation),
-- la gestion des clients,
-- la réservation et le suivi des locations,
-- la consultation de l'historique et des disponibilités.
+- Interface graphique basée sur Tkinter (fenêtres Toplevel pour chaque entité).
+- Persistance via MySQL (mysql-connector-python). Le fichier db.py contient la logique de connexion et crée la base de données `gestion_stages` si nécessaire.
 
-## Technologies
+Fonctionnalités
 
-- Python (framework web au choix : Flask / Django)
+- CRUD pour : Encadrants, Entreprises, Étudiants et Stages.
+- Affichage des enregistrements avec ttk.Treeview.
+- Comboboxes pour lier étudiants ↔ encadrants et stages ↔ entreprises.
 
-## Installation
+Prérequis
 
-1. Clonez le dépôt :
+- Python 3.8+ (ou version moderne de CPython)
+- MySQL server accessible (ou possibilité de migrer vers SQLite)
 
-   git clone https://github.com/Zinebfrindy/python-project.git
-   cd python-project
+Installation
 
-2. Créez un environnement virtuel et installez les dépendances :
+```bash
+# cloner le dépôt
+git clone https://github.com/Zinebfrindy/python-project.git
+cd python-project
 
-   python -m venv venv
-   source venv/bin/activate   # on macOS / Linux
-   venv\Scripts\activate    # on Windows
-   pip install -r requirements.txt
+# optionnel : créer un environnement virtuel
+python -m venv venv
+# macOS / Linux
+source venv/bin/activate
+# Windows
+# venv\Scripts\activate
 
-3. Configurez les variables d'environnement (ex. base de données, clé secrète). Voir fichier de configuration ou la section correspondante du code.
+# installer les dépendances
+pip install -r requirements.txt
+```
 
-4. Lancez l'application :
+Configurer la base de données
 
-   flask run   # ou la commande appropriée selon le framework
+Le fichier `db.py` utilise par défaut :
 
-## Usage
+- host: localhost
+- user: root
+- password: 123456
+- database: gestion_stages
 
-- Accédez à l'application via http://127.0.0.1:5000 (ou le port configuré).
-- Créez des véhicules et des clients, puis effectuez des réservations via l'interface.
+Avant de lancer l'application, soit créez un utilisateur/une base MySQL correspondante, soit modifiez `db.py` pour utiliser vos identifiants (ou pour utiliser SQLite — option ci‑dessous).
 
-## Tests
+Lancement
 
-Si des tests sont présents, lancez :
+```bash
+python main.py
+```
 
-   pytest
+L'application ouvrira une fenêtre "Gestion de Stages" avec un menu principal permettant d'accéder aux fenêtres Encadrants / Entreprises / Étudiants / Stages.
 
-## Contribuer
+Tests
 
-Les contributions sont les bienvenues — ouvrez une issue ou une pull request pour proposer des améliorations.
+Aucun test automatisé inclus. Si vous ajoutez des tests, utilisez pytest et documentez la commande ici.
 
-## License
+Migrer vers SQLite (optionnel, pour exécution locale sans MySQL)
 
-Précisez la licence du projet si nécessaire (p.ex. MIT). Si aucune licence n'est fournie, le dépôt est privé au propriétaire.
+Pour faciliter les tests locaux, je peux proposer une version alternative de `db.py` basée sur SQLite (fichier unique `.db`) :
 
-## Contact
+- Avantage : pas d'installation de MySQL, plus simple pour les démonstrations.
+- Inconvénient : différent comportement SQL pour certaines requêtes (mais adapté ici).
+
+Nommage du dépôt
+
+Recommandation de nom : `gestion-stages` (petit, clair, en minuscules et avec tirets) — vous pouvez renommer le dépôt depuis les paramètres GitHub (Settings → Repository name).
+
+Contribution
+
+Les contributions sont bienvenues : ouvrez une issue ou une pull request.
+
+Licence
+
+Précisez ici la licence (p.ex. MIT) si vous souhaitez rendre le projet open-source.
+
+Contact
 
 Mainteneur: @Zinebfrindy
